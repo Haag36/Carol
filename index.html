@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Casa comigo?</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #f0f0f0; /* Fundo cinza claro para destacar o card */
+            color: #000000;
+        }
+
+        /* Cartão centralizado (estilo Neo-Brutalista, marcante e menos minimalista) */
+        .card {
+            background-color: #ffffff;
+            padding: 3rem;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            border: 3px solid #000000;
+            text-align: center;
+            max-width: 500px;
+            width: 90%;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .buttons-container {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            align-items: center;
+            min-height: 140px; /* Espaço reservado para o crescimento do botão */
+        }
+
+        /* Estilização base dos botões */
+        .btn {
+            font-size: 1.1rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            border: 3px solid #000000;
+            border-radius: 8px;
+            cursor: pointer;
+            box-shadow: 4px 4px 0px #000000; /* Sombra sólida marcante */
+            transition: background-color 0.1s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Efeito de clique físico nos botões */
+        .btn:active {
+            transform: translate(2px, 2px);
+            box-shadow: 2px 2px 0px #000000;
+        }
+
+        /* Botão Sim (Inicia com padding padrão) */
+        #btn-sim {
+            background-color: #000000;
+            color: #ffffff;
+            padding: 1rem 2.5rem; 
+        }
+
+        #btn-sim:hover {
+            background-color: #333333;
+        }
+
+        /* Botão Não (Fixo no tamanho padrão) */
+        #btn-nao {
+            background-color: #ffffff;
+            color: #000000;
+            padding: 1rem 2.5rem;
+        }
+
+        #btn-nao:hover {
+            background-color: #e6e6e6;
+        }
+
+        /* Mensagem de erro que aparece embaixo */
+        #mensagem-erro {
+            margin-top: 1.5rem;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #000000;
+            min-height: 24px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h1>casa comigo?</h1>
+
+        <div class="buttons-container">
+            <!-- Link direto para a música no Spotify -->
+            <a href="https://open.spotify.com/track/7pFXgXmKz3S0f9F6mshwS0" target="_blank" id="btn-sim" class="btn">sim</a>
+            <button id="btn-nao" class="btn">não</button>
+        </div>
+
+        <div id="mensagem-erro"></div>
+    </div>
+
+    <script>
+        const btnSim = document.getElementById('btn-sim');
+        const btnNao = document.getElementById('btn-nao');
+        const msgErro = document.getElementById('mensagem-erro');
+
+        // Valores iniciais baseados no estilo original do CSS
+        let fontSizeAtual = 1.1; // 1.1rem
+        let paddingVerticalAtual = 1; // 1rem
+        let paddingHorizontalAtual = 2.5; // 2.5rem
+        let timeoutId;
+
+        btnNao.addEventListener('click', () => {
+            // 1. Multiplica por 1.02 para aumentar exatamente 2% a cada novo clique
+            fontSizeAtual *= 1.02;
+            paddingVerticalAtual *= 1.02;
+            paddingHorizontalAtual *= 1.02;
+
+            // 2. Aplica as novas propriedades direto no elemento do botão SIM
+            btnSim.style.fontSize = `${fontSizeAtual}rem`;
+            btnSim.style.padding = `${paddingVerticalAtual}rem ${paddingHorizontalAtual}rem`;
+
+            // 3. Mostra o texto de erro na tela
+            msgErro.textContent = "resposta errada tente novamente";
+            msgErro.style.opacity = "1";
+
+            // Limpa o timer anterior se a pessoa clicar muito rápido em seguida
+            clearTimeout(timeoutId);
+
+            // Desvanece a mensagem depois de 2 segundos
+            timeoutId = setTimeout(() => {
+                msgErro.style.opacity = "0";
+            }, 2000);
+        });
+    </script>
+</body>
+</html>
